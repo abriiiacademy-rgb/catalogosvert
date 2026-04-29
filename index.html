@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo · Ariete & Germer</title>
+<meta name="description" content="Catálogo visual unificado · Ariete (eletroportáteis) e Germer Porcelanas (Linha Branca). Alterne a marca no topo e abra a pasta de imagens de cada produto.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo Ariete & Germer">
+<meta property="og:description" content="Eletroportáteis italianos e porcelanas brasileiras em um só catálogo. Toque para abrir a pasta de imagens.">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4ECE0;
+    --surface: #FFF8EE;
+    --surface-2: #FBF1E0;
+    --ink: #2A1810;
+    --ink-soft: #6B4A35;
+    --line: #E5D4BD;
+    --accent: #B8412B;
+    --accent-soft: #D67558;
+    --vintage: #6F8268;
+    --moderna: #3A3A3A;
+    --capri: #C68B5C;
+    --party: #C8453E;
+    --cafe: #4A2818;
+    --horeca: #2F5874;
+    --textura: #6F8268;
+    --colecao: #B8704A;
+    --peca: #8E5A87;
+    --especial: #4A4A4A;
+    --shadow: 0 1px 2px rgba(42,24,16,0.04), 0 8px 24px rgba(42,24,16,0.06);
+    --shadow-lg: 0 4px 8px rgba(42,24,16,0.08), 0 24px 48px rgba(42,24,16,0.12);
+  }
+
+  /* GERMER theme override */
+  body[data-brand="germer"] {
+    --bg: #F4F1EC;
+    --surface: #FFFFFF;
+    --surface-2: #F9F6F1;
+    --ink: #1F2A33;
+    --ink-soft: #5C6B76;
+    --line: #E2DDD4;
+    --accent: #2F5874;
+    --accent-soft: #4F7B97;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(184,65,43,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 100%, rgba(111,130,104,0.05) 0%, transparent 40%);
+  }
+
+  body[data-brand="germer"] {
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(47,88,116,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 100%, rgba(111,130,104,0.05) 0%, transparent 40%);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 3rem 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 6%, transparent) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--ink-soft);
+    font-weight: 300;
+    max-width: 640px;
+    margin: 0.8rem auto 0;
+    position: relative;
+  }
+
+  /* BRAND SWITCHER */
+  .brand-switcher {
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-top: 1.8rem;
+    padding: 0.45rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+
+  .brand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.5rem;
+    background: transparent;
+    border: none;
+    border-radius: 100px;
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-btn:hover { color: var(--ink); }
+
+  .brand-btn.active {
+    background: var(--ink);
+    color: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .brand-btn em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .brand-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .brand-btn.active .brand-dot {
+    background: var(--surface);
+    opacity: 0.85;
+  }
+
+  /* SEARCH */
+  .controls {
+    position: sticky;
+    top: 0;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+    padding: 1rem 1.5rem;
+  }
+
+  .controls-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+
+  .search-wrap::before {
+    content: '⌕';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-soft);
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
+  #search {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: var(--surface);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+
+  #search:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    padding: 0.5rem 0.9rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+  }
+
+  .pill:hover { border-color: var(--ink); color: var(--ink); }
+
+  .pill.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  .legend {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .legend-title {
+    font-family: 'Fraunces', serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .legend-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--ink);
+  }
+
+  .legend-item code {
+    background: var(--bg);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .legend-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  /* CATEGORIES */
+  .category {
+    margin-bottom: 3.5rem;
+    scroll-margin-top: 90px;
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+    flex-wrap: wrap;
+  }
+
+  .cat-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .cat-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .cat-name em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .cat-count {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-left: auto;
+    background: var(--surface);
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    border: 1px solid var(--line);
+  }
+
+  .cat-desc {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  /* PRODUCT GRID */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .product {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem;
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .product.is-link { cursor: pointer; }
+
+  .product::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--ink-soft);
+    transition: background 0.2s ease;
+  }
+
+  /* Ariete line colors */
+  .product[data-line="vintage"]::before { background: var(--vintage); }
+  .product[data-line="moderna"]::before { background: var(--moderna); }
+  .product[data-line="capri"]::before, .product[data-line="positano"]::before { background: var(--capri); }
+  .product[data-line="party"]::before { background: var(--party); }
+  .product[data-line="cafe"]::before { background: var(--cafe); }
+
+  /* Germer category colors */
+  .product[data-cat="horeca"]::before { background: var(--horeca); }
+  .product[data-cat="textura"]::before { background: var(--textura); }
+  .product[data-cat="colecao"]::before { background: var(--colecao); }
+  .product[data-cat="peca"]::before { background: var(--peca); }
+  .product[data-cat="especial"]::before { background: var(--especial); }
+
+  .product:hover {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .product:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .product-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .product-model {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .product-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-transform: capitalize;
+  }
+
+  .product-tag {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    color: var(--surface);
+    background: var(--ink-soft);
+    flex-shrink: 0;
+    align-self: flex-start;
+    white-space: nowrap;
+  }
+
+  .product[data-line="vintage"] .product-tag { background: var(--vintage); }
+  .product[data-line="moderna"] .product-tag { background: var(--moderna); }
+  .product[data-line="capri"] .product-tag, .product[data-line="positano"] .product-tag { background: var(--capri); }
+  .product[data-line="party"] .product-tag { background: var(--party); }
+  .product[data-line="cafe"] .product-tag { background: var(--cafe); }
+  .product[data-cat="horeca"] .product-tag { background: var(--horeca); }
+  .product[data-cat="textura"] .product-tag { background: var(--textura); }
+  .product[data-cat="colecao"] .product-tag { background: var(--colecao); }
+  .product[data-cat="peca"] .product-tag { background: var(--peca); }
+  .product[data-cat="especial"] .product-tag { background: var(--especial); }
+
+  .product-detail {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .product-detail em {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-weight: 300;
+  }
+
+  .product-sub {
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .variants-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin-bottom: -0.2rem;
+  }
+
+  .variants, .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+  }
+
+  .variant, .action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 0.78rem;
+    color: var(--ink);
+    text-decoration: none;
+    transition: all 0.15s ease;
+    font-weight: 500;
+  }
+
+  .action.primary {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+  }
+
+  .action {
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+  }
+
+  .variant:hover, .action:hover {
+    background: var(--accent);
+    color: var(--surface);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .variant::after { content: '↗'; font-size: 0.85rem; opacity: 0.5; }
+  .action::after { content: '↗'; font-size: 0.85rem; opacity: 0.6; }
+  .action.zip::after { content: '⤓'; }
+  .variant:hover::after, .action:hover::after { opacity: 1; }
+
+  /* SPECIAL CARDS (Ariete) */
+  .special-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .special-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.25s ease;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .special-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .special-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .special-title { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .special-desc { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.5; }
+  .special-link { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.85rem; font-size: 0.8rem; color: var(--accent); font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    margin-top: 2rem;
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .product.hidden, .category.hidden { display: none; }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    color: var(--ink-soft);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    display: none;
+  }
+
+  .empty-state.show { display: block; }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .controls { padding: 0.75rem 1rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+    .products { grid-template-columns: 1fr; gap: 0.75rem; }
+    .legend-content { grid-template-columns: 1fr; }
+    .filter-pills { width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+    .pill { white-space: nowrap; flex-shrink: 0; }
+    .cat-count { margin-left: 0; }
+    .brand-btn { padding: 0.55rem 1.1rem; font-size: 0.92rem; }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .category { animation: fadeInUp 0.4s ease both; }
+  .category:nth-child(1) { animation-delay: 0.04s; }
+  .category:nth-child(2) { animation-delay: 0.08s; }
+  .category:nth-child(3) { animation-delay: 0.12s; }
+  .category:nth-child(4) { animation-delay: 0.16s; }
+  .category:nth-child(5) { animation-delay: 0.20s; }
+  .category:nth-child(6) { animation-delay: 0.24s; }
+  .category:nth-child(7) { animation-delay: 0.28s; }
+</style>
+</head>
+<body data-brand="ariete">
+
+<header class="hero">
+  <div class="hero-eyebrow" id="hero-eyebrow">Karimex · Distribuidor Oficial Brasil</div>
+  <h1 id="hero-title">Catálogo <em>Ariete</em></h1>
+  <p class="hero-sub" id="hero-sub">Eletroportáteis italianos · navegação por modelo, linha e variante. Toque em qualquer card para abrir a pasta de imagens.</p>
+
+  <div class="brand-switcher" role="tablist" aria-label="Selecionar marca">
+    <button class="brand-btn active" data-brand="ariete" role="tab" aria-selected="true">
+      <span class="brand-dot" style="background:#B8412B"></span>
+      Catálogo <em>Ariete</em>
+    </button>
+    <button class="brand-btn" data-brand="germer" role="tab" aria-selected="false">
+      <span class="brand-dot" style="background:#2F5874"></span>
+      Catálogo <em>Germer</em>
+    </button>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Buscar…" autocomplete="off">
+    </div>
+    <div class="filter-pills" id="filters"></div>
+  </div>
+</div>
+
+<main>
+  <div class="legend" id="legend"></div>
+  <div id="catalog"></div>
+  <div class="empty-state" id="empty">Nenhum item encontrado.</div>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+const u = (s) => encodeURIComponent(s).replace(/%2F/g, '/');
+
+const BRANDS = {
+  ariete: {
+    name: 'Ariete',
+    eyebrow: 'Karimex · Distribuidor Oficial Brasil',
+    titleHtml: 'Catálogo <em>Ariete</em>',
+    sub: 'Eletroportáteis italianos · navegação por modelo, linha e variante. Toque em qualquer código para abrir a pasta de imagens.',
+    base: 'https://imagens.karimex.com.br/prods/ARIETE/',
+    searchPlaceholder: 'Buscar por modelo, nome ou linha (ex: 1318, vintage, espresso)…',
+    legendTitle: 'Como ler o código',
+    legend: [
+      { code:'00C', text:'Eletro de cozinha' },
+      { code:'00M', text:'Café e moedores' },
+      { code:'00S', text:'Categoria especial' },
+      { code:'0X-0F', text:'220V (variantes)' },
+      { code:'0C', text:'geralmente Capri' },
+      { code:'0M / 0N / 0P', text:'Positano' },
+    ],
+    filters: [
+      { id:'all', label:'Tudo' },
+      { id:'cafe', label:'Café' },
+      { id:'preparo', label:'Preparo' },
+      { id:'coccao', label:'Cocção' },
+      { id:'party', label:'Party Time' },
+      { id:'chaleira', label:'Chaleiras' },
+      { id:'capri', label:'Capri/Positano' },
+      { id:'outros', label:'Outros' },
+    ],
+    footerHtml: 'Imagens hospedadas em <a href="https://imagens.karimex.com.br/prods/ARIETE/" target="_blank" rel="noopener">imagens.karimex.com.br/prods/ARIETE</a><br>Todos os links abrem a pasta original — clique nas imagens lá para baixar.',
+    data: [
+      {
+        id:'cafe', icon:'☕', name:'Café',
+        desc:'Máquinas espresso, cafeteiras de filtro e moedores.',
+        products: [
+          { model:'1318', name:'Moderna Espresso', sub:'com moedor integrado', line:'moderna', prefix:'00M1318', variants:['00','01','02']},
+          { model:'1389', name:'Vintage Espresso', sub:'(referência internacional)', line:'vintage', prefix:'', variants:[], note:'Modelo da linha global — verifique 1342 e 1399 no catálogo BR'},
+          { model:'1399', name:'Slim Espresso', sub:'compacta · 14 cm de largura', line:'cafe', prefix:'00M1399', variants:['11','16','17','18','1B','1G','1H','1J']},
+          { model:'1450', name:'Safira Automática', sub:'espresso automática', line:'cafe', prefix:'00M1450', variants:['00','09']},
+          { model:'1452', name:'Diamante Automática', sub:'19 bar · com moedor · prata', line:'cafe', prefix:'00M1452', variants:['01','0B']},
+          { model:'1453', name:'Diamante Latte Pro', sub:'automática com vaporizador', line:'cafe', prefix:'00M1453', variants:['00','09']},
+          { model:'1455', name:'Diamante (variante)', sub:'provável versão 220V', line:'cafe', prefix:'00M1455', variants:['04','0E']},
+          { model:'1342', name:'Cafeteira Vintage', sub:'drip coffee · filtro permanente', line:'vintage', prefix:'00M1342', variants:['03','04','05','0D','0E','0F']},
+          { model:'1380', name:'Jade Espresso', sub:'manual', line:'cafe', prefix:'00M1380', variants:['10','19']},
+          { model:'1396', name:'Drip Coffee', sub:'cafeteira de filtro', line:'cafe', prefix:'00M1396', variants:['00','01','02','09','0B','0C']},
+          { model:'1397', name:'Ametista Espresso', sub:'manual', line:'cafe', prefix:'00M1397', variants:['00','09']},
+          { model:'3016', name:'Pro Grind', sub:'moedor de café e especiarias · 150W', line:'cafe', prefix:'00M3016', variants:['00','09']},
+          { model:'3024', name:'Moedor (variante)', sub:'novo modelo', line:'cafe', prefix:'00M3024', variants:['01','09']},
+        ]
+      },
+      {
+        id:'preparo', icon:'🥣', name:'Preparo de Alimentos',
+        desc:'Liquidificadores, batedeiras, mixers, trituradores, espremedores e raladores.',
+        products: [
+          { model:'149', name:'Torradeira Moderna', sub:'2 fatias · 6 níveis · 750W', line:'moderna', prefix:'00C0149', variants:['00','01','02','09','0B','0C']},
+          { model:'155', name:'Torradeira Vintage', sub:'2 fatias · estilo retrô', line:'vintage', prefix:'00C0155', variants:['13','14','15','1C','1D','1E','1F','1M','1N','1P']},
+          { model:'413', name:'Espremedor Vintage / Capri', sub:'com alavanca · corpo metálico', line:'vintage', prefix:'00C0413', variants:['03','04','05','0C','0D','0E','0F','0M','0N','0P']},
+          { model:'438', name:'Triturador Vintage', sub:'2 velocidades · 4 lâminas inox · 600ml', line:'vintage', prefix:'00C0438', variants:['03','04','05','0D','0E','0F']},
+          { model:'440', name:'Grati', sub:'ralador de queijo elétrico sem fio', line:'moderna', prefix:'00C0440', variants:['A3']},
+          { model:'578', name:'Blend & Heat', sub:'liquidificador multifuncional com aquecimento', line:'moderna', prefix:'00C0578', variants:['00','09']},
+          { model:'583', name:'Liquidificador Vintage / Positano', sub:'copo de vidro 1,5L · 1000W · 4 vel.', line:'vintage', prefix:'00C0583', variants:['03','04','05','0D','0E','0F','0N','0P']},
+          { model:'585', name:'Liquidificador (família 583)', sub:'variante moderna', line:'moderna', prefix:'00C0585', variants:['00','01','02','09','0B','0C']},
+          { model:'589', name:'Liquidificador Capri', sub:'estampa colorida · vidro 1,5L · 1000W', line:'capri', prefix:'00C0589', variants:['04','0C','0E','0M']},
+          { model:'898', name:'Mixer 7 em 1', sub:'multifuncional', line:'moderna', prefix:'00C0898', variants:['11','19']},
+          { model:'1588', name:'Batedeira Planetária', sub:'Vintage / Positano · 7 velocidades', line:'vintage', prefix:'00C1588', variants:['03','04','05','0C','0D','0E','0F','0M','0N','0P']},
+          { model:'1781', name:'Processador de Alimentos Vintage', sub:'2 vel. + pulsar · 1000W · 2,1L', line:'vintage', prefix:'special', variants:[], specialPath:'Ariete%201781/'},
+        ]
+      },
+      {
+        id:'coccao', icon:'🔥', name:'Cocção e Cozimento',
+        desc:'Fornos, air fryers, cooktops, panelas, sorveteiras, iogurteiras e desidratadores.',
+        products: [
+          { model:'616', name:'B-Dry Desidratador', sub:'5 bandejas · 35-70°C · 245W', line:'moderna', prefix:'00C0616', variants:['00','09']},
+          { model:'621', name:'Yogurella', sub:'iogurteira', line:'moderna', prefix:'00C0621', variants:['10','19']},
+          { model:'643', name:'Sorveteira Party Time', sub:'1,5L · pré-resfriar 24h', line:'party', prefix:'00C0643', variants:['00','09']},
+          { model:'909', name:'Forno de Pizza', sub:'pedra refratária · 400°C · 1200W', line:'moderna', prefix:'00C0909', variants:['10','19']},
+          { model:'911', name:'Panela à Vapor', sub:'cozimento por vapor', line:'moderna', prefix:'00C0911', variants:['01','09']},
+          { model:'917', name:'Forno de Pizza (segunda versão)', sub:'pedra refratária', line:'moderna', prefix:'00C0917', variants:['00','09']},
+          { model:'927', name:'(a confirmar)', sub:'eletro de cozinha · variantes Moderna', line:'moderna', prefix:'00C0927', variants:['00','01','09','0B']},
+          { model:'1998', name:'Cooktop Indução Dual', sub:'2 zonas de indução', line:'moderna', prefix:'00C1998', variants:['00','09']},
+          { model:'2904', name:'Multicooker / Cozedor de Arroz Vintage', sub:'3,5L · cerâmica antiaderente · 650W', line:'vintage', prefix:'00C2904', variants:['03','04','05','0D','0E','0F']},
+          { model:'4625', name:'Air Fryer', sub:'fritadeira sem óleo', line:'moderna', prefix:'00C4625', variants:['00','09']},
+          { model:'4632', name:'Air Fryer Oven Vintage', sub:'16L · 1200W · forno + air fryer', line:'vintage', prefix:'00C4632', variants:['03','04','05','0D','0E','0F']},
+          { model:'4636', name:'Air Fryer Steam + Grill', sub:'com função vapor e grill', line:'moderna', prefix:'00C4636', variants:['00','09']},
+        ]
+      },
+      {
+        id:'party', icon:'🍔', name:'Party Time',
+        desc:'Linha retrô anos 50 — estilo lanchonete americana, perfeita para festas e petiscos.',
+        products: [
+          { model:'202', name:'Máquina de Crepe', sub:'1000W · chapa antiaderente · 2 espátulas', line:'party', prefix:'00C0202', variants:['00','09']},
+          { model:'205', name:'Grill Burger', sub:'sanduíches e hambúrgueres', line:'party', prefix:'00C0205', variants:['00','09']},
+          { model:'1972', name:'Sanduicheira 3 em 1', sub:'sanduíches · waffles · grelhados', line:'party', prefix:'00C1972', variants:['00','09']},
+          { model:'1973', name:'Máquina de Waffle', sub:'700W · placas antiaderentes', line:'party', prefix:'00C1973', variants:['00','09']},
+          { model:'1997', name:'(linha Party Time)', sub:'a confirmar pelo distribuidor', line:'party', prefix:'00C1997', variants:['00','09']},
+          { model:'2957', name:'Pipoqueira', sub:'ar quente · sem óleo', line:'party', prefix:'00C2957', variants:['00','09']},
+        ]
+      },
+      {
+        id:'chaleira', icon:'🫖', name:'Chaleiras Elétricas',
+        desc:'Base 360°, desligamento automático, indicador de nível.',
+        products: [
+          { model:'2854', name:'Chaleira Moderna', sub:'1,7L · 1500W (127V) / 1850W (220V) · branca/preta', line:'moderna', prefix:'00C2854', variants:['00','01','02','09','0B','0C']},
+          { model:'2869', name:'Chaleira Vintage', sub:'1,7L · bege/verde/azul', line:'vintage', prefix:'00C2869', variants:['03','04','05','0C','0D','0E','0F','0M','0N','0P']},
+        ]
+      },
+      {
+        id:'capri', icon:'🎨', name:'Capri & Positano',
+        desc:'Estampas coloridas inspiradas nas cerâmicas majólicas do Mediterrâneo.',
+        products: [
+          { model:'1548', name:'(linha Capri/Vintage)', sub:'a confirmar pelo distribuidor', line:'capri', prefix:'00C1548', variants:['03','04','05','0D','0E','0F']},
+          { model:'3919', name:'(linha Capri/Vintage)', sub:'a confirmar pelo distribuidor', line:'capri', prefix:'00C3919', variants:['03','04','05','0D','0E','0F']},
+        ]
+      },
+      {
+        id:'outros', icon:'✦', name:'Outros',
+        desc:'Produtos da família "S" e referências sem catálogo público confirmado.',
+        products: [
+          { model:'5581', name:'(família S — única)', sub:'categoria especial · provável novidade', line:'cafe', prefix:'00S5581', variants:['00','09']},
+        ]
+      },
+    ],
+    specials: [
+      { icon:'⚙', title:'Ariete 1781', desc:'Pasta dedicada ao Processador de Alimentos Vintage — provavelmente um lançamento que ganhou pasta própria fora do padrão de SKU.', path:'Ariete%201781/' },
+      { icon:'🔧', title:'Peças (partes)', desc:'Imagens de componentes para reposição/manutenção. Códigos internos AS… e AT… usados pela assistência técnica.', path:'partes/' },
+      { icon:'🎯', title:'Logo Ariete', desc:'Logotipo oficial da marca em alta resolução (74kb · JPG).', path:'Logo_Ariete.jpg' },
+      { icon:'🗂', title:'Diretório raiz', desc:'Volte ao índice completo do servidor para navegar livremente por todas as pastas.', path:'' },
+    ]
+  },
+
+  germer: {
+    name: 'Germer',
+    eyebrow: 'Germer Porcelanas · Linha Branca',
+    titleHtml: 'Catálogo <em>Germer</em>',
+    sub: 'Coleções de porcelana organizadas por linha, textura e tipo de peça. Toque em qualquer card para abrir a pasta de imagens.',
+    base: 'https://www.germerporcelanas.com.br/img2018/linha_branca/',
+    searchPlaceholder: 'Buscar coleção (ex: bold, canecas, buffet, texture)…',
+    legendTitle: 'Como o catálogo está organizado',
+    legend: [
+      { dot:'var(--horeca)', text:'Profissional / HORECA — buffet, bar, hotel, café' },
+      { dot:'var(--textura)', text:'Texturas / Relevos — design pelo padrão' },
+      { dot:'var(--colecao)', text:'Coleções — linhas com nome próprio' },
+      { dot:'var(--peca)', text:'Tipos de Peça — canecas, travessas, kits…' },
+      { dot:'var(--especial)', text:'Especiais — produções e auxiliares' },
+    ],
+    filters: [
+      { id:'all', label:'Tudo' },
+      { id:'horeca', label:'Profissional' },
+      { id:'textura', label:'Texturas' },
+      { id:'colecao', label:'Coleções' },
+      { id:'peca', label:'Tipos de Peça' },
+      { id:'especial', label:'Especiais' },
+    ],
+    footerHtml: 'Imagens hospedadas em <a href="https://www.germerporcelanas.com.br/img2018/linha_branca/" target="_blank" rel="noopener">germerporcelanas.com.br/img2018/linha_branca</a><br>Cada link abre a pasta original no site. Quando há .zip ou .rar, o botão de download aparece ao lado.',
+    data: [
+      {
+        id:'horeca', icon:'🍽', name:'Linhas Profissionais (HORECA)',
+        desc:'Para hotelaria, bares, buffets e cafeterias — peças resistentes, padronizadas, empilháveis.',
+        products: [
+          { folder:'buffet',          name:'Buffet',          sub:'linha clássica para serviço de buffet',     zip:'buffet.zip' },
+          { folder:'buffet pro',      name:'Buffet Pro',      sub:'versão profissional reforçada',             zip:'buffet pro.zip' },
+          { folder:'bar hotel',       name:'Bar Hotel',       sub:'peças para bar e hotelaria' },
+          { folder:'cafeteria',       name:'Cafeteria',       sub:'xícaras e peças para café',                 zip:'cafeteria.zip' },
+          { folder:'Cafeteria pro',   name:'Cafeteria Pro',   sub:'linha profissional para cafeterias' },
+          { folder:'assar e servir',  name:'Assar e Servir',  sub:'refratários forno-mesa',                    zip:'assar e servir.zip' },
+        ]
+      },
+      {
+        id:'textura', icon:'◐', name:'Texturas e Relevos',
+        desc:'Coleções caracterizadas pelo padrão / textura da peça — escolha pelo design da superfície.',
+        products: [
+          { folder:'bold',     name:'Bold',     sub:'design contemporâneo · linhas marcadas',  zip:'bold.zip' },
+          { folder:'chevron',  name:'Chevron',  sub:'padrão em ziguezague' },
+          { folder:'convexa',  name:'Convexa',  sub:'forma curvada para fora' },
+          { folder:'diamante', name:'Diamante', sub:'relevo geométrico facetado' },
+          { folder:'Dunas',    name:'Dunas',    sub:'ondulação suave' },
+          { folder:'edros',    name:'Edros',    sub:'facetado poliedro' },
+          { folder:'Ondas',    name:'Ondas',    sub:'relevo em ondas' },
+          { folder:'organico', name:'Orgânico', sub:'formas livres / naturais' },
+          { folder:'oriental', name:'Oriental', sub:'inspiração asiática' },
+          { folder:'plissan',  name:'Plissan',  sub:'relevo plissado / ranhuras' },
+          { folder:'Sinuosa',  name:'Sinuosa',  sub:'curvas onduladas',                         zip:'Sinuosa.zip' },
+          { folder:'tassel',   name:'Tassel',   sub:'borda decorada' },
+          { folder:'Texture',  name:'Texture',  sub:'pratos brancos e pretos com textura' },
+          { folder:'Coral',    name:'Coral',    sub:'inspiração marinha' },
+        ]
+      },
+      {
+        id:'colecao', icon:'✦', name:'Coleções',
+        desc:'Linhas com nome próprio — identidade visual completa, geralmente em vários formatos.',
+        products: [
+          { folder:'americana',     name:'Americana',     sub:'linha estilo americano' },
+          { folder:'capri',         name:'Capri',         sub:'inspiração mediterrânea',  zip:'capri.zip' },
+          { folder:'Clássica',      name:'Clássica',      sub:'linha clássica Germer',     zip:'Clássica.rar' },
+          { folder:'cottage',       name:'Cottage',       sub:'estilo casa de campo' },
+          { folder:'coup',          name:'Coup',          sub:'formato coup (sem aba)' },
+          { folder:'FLAT',          name:'Flat',          sub:'design plano minimalista' },
+          { folder:'iguaçu',        name:'Iguaçu',        sub:'linha Iguaçu' },
+          { folder:'laguna',        name:'Laguna',        sub:'linha Laguna' },
+          { folder:'Orla',          name:'Orla',          sub:'inspiração litorânea' },
+          { folder:'pingada',       name:'Pingada',       sub:'detalhe pingo / gota' },
+          { folder:'shell',         name:'Shell',         sub:'inspiração concha' },
+          { folder:'studio germer', name:'Studio Germer', sub:'linha autoral premium',     zip:'studio germer.zip' },
+          { folder:'versa',         name:'Versa',         sub:'linha versátil multi-uso',  zip:'versa.zip' },
+        ]
+      },
+      {
+        id:'peca', icon:'☕', name:'Por Tipo de Peça',
+        desc:'Quando você sabe a peça mas não a coleção — entre direto pelo formato.',
+        products: [
+          { folder:'Canecas',   name:'Canecas',   sub:'todas as canecas avulsas',        zip:'Canecas.zip' },
+          { folder:'travessas', name:'Travessas', sub:'travessas e fornos' },
+          { folder:'Kits',      name:'Kits',      sub:'conjuntos: petisco, risoto, suco…' },
+          { folder:'Sorvetes',  name:'Sorvetes',  sub:'taças e potinhos para sorvete' },
+          { folder:'Grão',      name:'Grão',      sub:'pratos fundo, raso, sobremesa, xícaras' },
+        ]
+      },
+      {
+        id:'especial', icon:'📁', name:'Especiais',
+        desc:'Material auxiliar — produções fotográficas, lifestyle e linhas específicas.',
+        products: [
+          { folder:'Produções', name:'Produções', sub:'fotos lifestyle: cozinha, mãos, kits, ambiente' },
+          { folder:'Pet',       name:'Pet',       sub:'arte horizontal e vertical' },
+        ]
+      },
+    ]
+  }
+};
+
+// STATE
+let currentBrand = 'ariete';
+let activeFilter = 'all';
+
+// REFS
+const body = document.body;
+const heroEyebrow = document.getElementById('hero-eyebrow');
+const heroTitle = document.getElementById('hero-title');
+const heroSub = document.getElementById('hero-sub');
+const searchInput = document.getElementById('search');
+const filtersEl = document.getElementById('filters');
+const legendEl = document.getElementById('legend');
+const catalogEl = document.getElementById('catalog');
+const footerEl = document.getElementById('footer');
+const empty = document.getElementById('empty');
+const brandBtns = document.querySelectorAll('.brand-btn');
+
+// RENDER FILTERS
+function renderFilters(brand) {
+  filtersEl.innerHTML = brand.filters.map((f, i) =>
+    `<button class="pill ${i === 0 ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>`
+  ).join('');
+  filtersEl.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      filtersEl.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter;
+      applyFilters();
+    });
+  });
+}
+
+// RENDER LEGEND
+function renderLegend(brand) {
+  const items = brand.legend.map(it => {
+    if (it.code) return `<div class="legend-item"><code>${it.code}</code> ${it.text}</div>`;
+    return `<div class="legend-item"><span class="legend-dot" style="background:${it.dot}"></span> ${it.text}</div>`;
+  }).join('');
+  legendEl.innerHTML = `<div class="legend-title">${brand.legendTitle}</div><div class="legend-content">${items}</div>`;
+}
+
+// RENDER ARIETE PRODUCT
+function renderArieteProduct(p, base) {
+  let variantsHtml = '';
+  if (p.specialPath) {
+    variantsHtml = `<a class="variant" href="${base}${p.specialPath}" target="_blank" rel="noopener">pasta dedicada</a>`;
+  } else if (p.variants.length === 0) {
+    variantsHtml = `<span style="font-size:0.78rem;color:var(--ink-soft);font-style:italic">${p.note || 'Sem variantes mapeadas'}</span>`;
+  } else {
+    variantsHtml = p.variants.map(v =>
+      `<a class="variant" href="${base}${p.prefix}${v}ARBR/" target="_blank" rel="noopener" title="Abrir pasta ${p.prefix}${v}ARBR">${v}</a>`
+    ).join('');
+  }
+  const search = `${p.model} ${p.name} ${p.sub} ${p.line}`.toLowerCase();
+  return `
+    <div class="product" data-line="${p.line}" data-search="${search}">
+      <div class="product-head">
+        <div class="product-model">${p.model}</div>
+        <div class="product-tag">${p.line}</div>
+      </div>
+      <div class="product-detail">${p.name} ${p.sub ? `<em>· ${p.sub}</em>` : ''}</div>
+      <div class="variants-label">Variantes${p.variants.length ? ` · ${p.variants.length}` : ''}</div>
+      <div class="variants">${variantsHtml}</div>
+    </div>
+  `;
+}
+
+// RENDER GERMER PRODUCT
+function renderGermerProduct(item, catId, base) {
+  const folderUrl = `${base}${u(item.folder)}/`;
+  const zipBtn = item.zip
+    ? `<a class="action zip" href="${base}${u(item.zip)}" rel="noopener" title="Baixar ${item.zip}" onclick="event.stopPropagation()">${item.zip.endsWith('.rar') ? '.rar' : '.zip'}</a>`
+    : '';
+  const tag = catId === 'horeca' ? 'profissional'
+            : catId === 'textura' ? 'textura'
+            : catId === 'colecao' ? 'coleção'
+            : catId === 'peca' ? 'peça'
+            : 'especial';
+  const search = `${item.name} ${item.folder} ${item.sub || ''}`.toLowerCase();
+  return `
+    <a class="product is-link" href="${folderUrl}" target="_blank" rel="noopener" data-cat="${catId}" data-search="${search}" title="Abrir pasta ${item.folder}">
+      <div class="product-head">
+        <div class="product-name">${item.name}</div>
+        <div class="product-tag">${tag}</div>
+      </div>
+      ${item.sub ? `<div class="product-sub">${item.sub}</div>` : ''}
+      <div class="actions">
+        <span class="action primary">abrir pasta</span>
+        ${zipBtn}
+      </div>
+    </a>
+  `;
+}
+
+// RENDER CATEGORY
+function renderCategory(cat, brandKey, base) {
+  const total = cat.products.length;
+  const productsHtml = cat.products.map(p =>
+    brandKey === 'ariete' ? renderArieteProduct(p, base) : renderGermerProduct(p, cat.id, base)
+  ).join('');
+  return `
+    <section class="category" id="${cat.id}" data-cat="${cat.id}">
+      <div class="cat-header">
+        <span class="cat-icon">${cat.icon}</span>
+        <h2 class="cat-name">${cat.name}</h2>
+        <span class="cat-count">${total} ${total === 1 ? 'item' : 'itens'}</span>
+      </div>
+      <p class="cat-desc">${cat.desc}</p>
+      <div class="products">${productsHtml}</div>
+    </section>
+  `;
+}
+
+// RENDER ARIETE SPECIALS
+function renderSpecials(brand) {
+  const cards = brand.specials.map(s => `
+    <a class="special-card" href="${brand.base}${s.path}" target="_blank" rel="noopener">
+      <span class="special-icon">${s.icon}</span>
+      <div class="special-title">${s.title}</div>
+      <div class="special-desc">${s.desc}</div>
+      <div class="special-link">abrir →</div>
+    </a>
+  `).join('');
+  return `
+    <section class="category" id="especiais" data-cat="especiais">
+      <div class="cat-header">
+        <span class="cat-icon">📁</span>
+        <h2 class="cat-name">Pastas <em>especiais</em></h2>
+      </div>
+      <p class="cat-desc">Recursos auxiliares hospedados no servidor.</p>
+      <div class="special-grid">${cards}</div>
+    </section>
+  `;
+}
+
+// RENDER WHOLE BRAND
+function renderBrand(brandKey) {
+  const brand = BRANDS[brandKey];
+  body.dataset.brand = brandKey;
+
+  heroEyebrow.textContent = brand.eyebrow;
+  heroTitle.innerHTML = brand.titleHtml;
+  heroSub.textContent = brand.sub;
+  searchInput.placeholder = brand.searchPlaceholder;
+  footerEl.innerHTML = brand.footerHtml;
+
+  brandBtns.forEach(btn => {
+    const isActive = btn.dataset.brand === brandKey;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-selected', isActive);
+  });
+
+  renderLegend(brand);
+  renderFilters(brand);
+
+  let html = brand.data.map(c => renderCategory(c, brandKey, brand.base)).join('');
+  if (brand.specials) html += renderSpecials(brand);
+  catalogEl.innerHTML = html;
+
+  activeFilter = 'all';
+  applyFilters();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// SEARCH + FILTER
+function applyFilters() {
+  const q = searchInput.value.trim().toLowerCase();
+  const cats = catalogEl.querySelectorAll('.category');
+  let totalVisible = 0;
+
+  cats.forEach(cat => {
+    const catId = cat.dataset.cat;
+    const items = cat.querySelectorAll('.product, .special-card');
+    let catVisible = 0;
+
+    if (catId === 'especiais') {
+      const matchFilter = activeFilter === 'all';
+      const matchQuery = !q || 'pastas especiais 1781 partes peças logo diretório'.includes(q);
+      if (matchFilter && matchQuery) {
+        cat.classList.remove('hidden');
+        totalVisible++;
+      } else {
+        cat.classList.add('hidden');
+      }
+      return;
+    }
+
+    const matchFilter = activeFilter === 'all' || activeFilter === catId;
+
+    items.forEach(p => {
+      const matchQuery = !q || (p.dataset.search || '').includes(q);
+      const visible = matchFilter && matchQuery;
+      p.classList.toggle('hidden', !visible);
+      if (visible) catVisible++;
+    });
+
+    if (catVisible === 0) {
+      cat.classList.add('hidden');
+    } else {
+      cat.classList.remove('hidden');
+      totalVisible += catVisible;
+    }
+  });
+
+  empty.classList.toggle('show', totalVisible === 0);
+}
+
+searchInput.addEventListener('input', applyFilters);
+
+brandBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const brandKey = btn.dataset.brand;
+    if (brandKey === currentBrand) return;
+    currentBrand = brandKey;
+    searchInput.value = '';
+    renderBrand(brandKey);
+  });
+});
+
+// INIT
+renderBrand(currentBrand);
+</script>
+
+</body>
+</html>
